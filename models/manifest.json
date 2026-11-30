@@ -1,0 +1,37 @@
+{
+  "isnet": {
+    "file": "isnet-general-use.onnx",
+    "size": 178648008,
+    "parts": [
+      "isnet-general-use.onnx.part0",
+      "isnet-general-use.onnx.part1",
+      "isnet-general-use.onnx.part2",
+      "isnet-general-use.onnx.part3",
+      "isnet-general-use.onnx.part4",
+      "isnet-general-use.onnx.part5",
+      "isnet-general-use.onnx.part6",
+      "isnet-general-use.onnx.part7",
+      "isnet-general-use.onnx.part8"
+    ]
+  },
+  "lama": {
+    "file": "inpainting_lama_2025jan.onnx",
+    "size": 92591623,
+    "parts": [
+      "inpainting_lama_2025jan.onnx.part0",
+      "inpainting_lama_2025jan.onnx.part1",
+      "inpainting_lama_2025jan.onnx.part2",
+      "inpainting_lama_2025jan.onnx.part3",
+      "inpainting_lama_2025jan.onnx.part4"
+    ]
+  },
+  "faceparse": {
+    "file": "face-parsing-resnet18.onnx",
+    "size": 53205364,
+    "parts": [
+      "face-parsing-resnet18.onnx.part0",
+      "face-parsing-resnet18.onnx.part1",
+      "face-parsing-resnet18.onnx.part2"
+    ]
+  }
+}
