@@ -3,7 +3,7 @@
  *    （RAW 解碼與 AI 多執行緒需要；GitHub Pages 無法自訂標頭，所以由這裡補上）
  * 2. 離線快取：程式本體網路優先、vendor 大檔快取優先；AI 模型由程式自行存在 Cache Storage
  */
-const VERSION = 'lumen-web-mx2mpotb';
+const VERSION = 'lumen-web-mx2o9hys';
 const SHELL = ['./', './index.html', './style.css', './app.js', './engine.js', './lens.js', './ai.js', './boot.js', './manifest.webmanifest', './icons/icon-192.png'];
 
 self.addEventListener('install', (e) => {
