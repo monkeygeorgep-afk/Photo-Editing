@@ -1,0 +1,6 @@
+{
+  "vendor/ort/ort-wasm-simd-threaded.asyncify.wasm": {
+    "size": 28747738,
+    "parts": 2
+  }
+}

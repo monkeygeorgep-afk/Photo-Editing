@@ -1,0 +1,2 @@
+lensfun database — https://github.com/lensfun/lensfun
+Licensed under CC BY-SA 3.0. Converted with tools/build-lensdb.py.

@@ -1,0 +1,4 @@
+realesr-general-x4v3.onnx — Real-ESRGAN (BSD-3-Clause), converted by tools/convert-models.py
+ffdnet_color.onnx — FFDNet / KAIR (MIT), converted by tools/convert-models.py
+face_detection_yunet_2023mar.onnx — YuNet, OpenCV Zoo (MIT)
+Downloaded on demand: isnet-general-use (rembg, Apache-2.0), inpainting_lama_2025jan (OpenCV Zoo, Apache-2.0), face-parsing resnet18 (yakhyo/face-parsing, MIT)

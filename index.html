@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#17181b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="光影工坊">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self' data: blob:">
+<title>光影工坊</title>
+<link rel="stylesheet" href="style.css">
+<script src="boot.js"></script>
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand"><span class="logo">◐</span> 光影工坊</div>
+    <div class="tb-group">
+      <button data-act="open" title="開啟影像 (Ctrl+O)">開啟</button>
+      <button data-act="save-project" title="儲存專案 (Ctrl+S)" class="d-only">儲存</button>
+      <button data-act="export" title="匯出影像 (Ctrl+E)">匯出</button>
+      <button data-act="batch" title="批次匯出 (Ctrl+Shift+E)" class="d-only">批次</button>
+    </div>
+    <div class="tb-group">
+      <button data-act="undo" title="復原 (Ctrl+Z)">↶</button>
+      <button data-act="redo" title="重做 (Ctrl+Shift+Z)">↷</button>
+      <button data-act="toggle-before" id="btnBefore" title="前後對照 (\)">原圖</button>
+      <button data-act="more" class="m-only" title="更多">⋯</button>
+    </div>
+    <div id="opts" class="opts"></div>
+  </header>
+
+  <nav id="tools"></nav>
+
+  <aside id="left">
+    <div class="tabs" id="leftTabs">
+      <button data-tab="layers" class="on">圖層</button>
+      <button data-tab="presets">預設集</button>
+      <button data-tab="history">歷程</button>
+    </div>
+    <section class="tabpane on" data-pane="layers">
+      <div id="layerList" class="layer-list"></div>
+      <div class="layer-props">
+        <label class="row"><span>混合</span><select id="lpBlend"></select></label>
+        <label class="row"><span>不透明</span><input type="range" id="lpOpacity" min="0" max="100" step="1"><output id="lpOpacityOut"></output></label>
+      </div>
+      <div class="btn-grid">
+        <button data-act="add-adjust-layer" title="新增調整圖層：只影響其下方的內容，可用遮罩限定範圍">＋調整</button>
+        <button data-act="add-image-layer" title="置入另一張影像為新圖層">＋影像</button>
+        <button data-act="dup-layer">複製</button>
+        <button data-act="del-layer">刪除</button>
+        <button data-act="layer-up">上移</button>
+        <button data-act="layer-down">下移</button>
+      </div>
+      <div class="sub-title">遮罩</div>
+      <div class="btn-grid">
+        <button data-act="toggle-mask" id="btnMask">新增遮罩</button>
+        <button data-act="invert-mask">反轉</button>
+        <button data-act="mask-white" title="全部顯示">填白</button>
+        <button data-act="mask-black" title="全部隱藏">填黑</button>
+        <button data-act="ai-subject" class="ai" title="自動辨識主體並建立遮罩；用在影像圖層上即為去背">✦ AI 選取主體</button>
+        <button data-act="ai-background" class="ai" title="自動辨識背景並建立遮罩（適合用調整圖層模糊或調暗背景）">✦ AI 選取背景</button>
+        <button data-act="toggle-mask-overlay" id="btnOverlay" class="span2">顯示遮罩疊色 (Alt+M)</button>
+      </div>
+      <p class="hint">遮罩白色＝效果作用，黑色＝不作用。用左側的「筆刷」或「漸層」工具繪製。</p>
+    </section>
+    <section class="tabpane" data-pane="presets">
+      <div class="btn-grid">
+        <button data-act="save-preset" class="span2">將目前調整存成預設集</button>
+      </div>
+      <div class="row"><span>套用強度</span><input type="range" id="presetAmount" min="0" max="150" value="100"><output id="presetAmountOut">100%</output></div>
+      <div id="presetList" class="preset-list"></div>
+      <p class="hint">滑鼠停在預設集上可即時預覽，點一下套用到目前圖層。</p>
+    </section>
+    <section class="tabpane" data-pane="history">
+      <div id="historyList" class="history-list"></div>
+    </section>
+  </aside>
+
+  <main id="stage">
+    <canvas id="gl"></canvas>
+    <canvas id="ov"></canvas>
+    <div id="welcome">
+      <div class="w-logo">◐</div>
+      <h1>光影工坊</h1>
+      <p>拖曳影像到這裡，或按 <kbd>Ctrl</kbd>+<kbd>O</kbd> 開啟</p>
+      <p class="small">支援 JPG、PNG、WebP、AVIF，以及 RAW 檔（DNG / CR2 / CR3 / NEF / ARW / RAF…，16-bit 解碼）</p>
+      <button data-act="open" class="primary">開啟影像</button>
+      <button data-act="open-project">開啟專案</button>
+    </div>
+    <div id="beforeBadge">原圖</div>
+  </main>
+
+  <aside id="right">
+    <div id="histo">
+      <canvas id="histCanvas"></canvas>
+      <div id="histInfo"></div>
+    </div>
+    <div id="adjHeader"></div>
+    <div id="adjPanel"></div>
+  </aside>
+
+  <div id="mtools"></div>
+  <nav id="mtabs">
+    <button data-mtab="adjust">調整</button>
+    <button data-mtab="tools">工具</button>
+    <button data-mtab="layers">圖層</button>
+    <button data-mtab="presets">預設集</button>
+    <button data-mtab="history">歷程</button>
+  </nav>
+
+  <footer id="status">
+    <span id="stZoom">—</span>
+    <span id="stSize"></span>
+    <span id="stPos"></span>
+    <span id="stMsg"></span>
+  </footer>
+</div>
+<div id="modalRoot"></div>
+<div id="toast"></div>
+<script src="engine.js"></script>
+<script src="lens.js"></script>
+<script src="ai.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
